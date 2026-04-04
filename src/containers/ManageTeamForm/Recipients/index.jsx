@@ -4,6 +4,7 @@ import Subsection from "../../../components/Subsection";
 import FieldRow from "../../../components/FieldRow";
 import Select from "../../../components/Select";
 import Toggle from "../../../components/Toggle";
+import SectionDetails from "@/components/SectionDetails";
 
 const USERS = [
   { id: "u-1", name: "Ava Patel", email: "ava@acme.com" },
@@ -24,15 +25,25 @@ export default function Recipients({ onChange }) {
   const [giftOnlyUserIds, setGiftOnlyUserIds] = useState([]);
   const [canManageRecipients, setCanManageRecipients] = useState(false);
 
-  const groupOpts = useMemo(() => GROUPS.map(group => ({ value: group.id, label: group.name })), []);
-  const userOpts = useMemo(() => USERS.map(user => ({ value: user.id, label: `${user.name} — ${user.email}` })), []);
+  const groupOpts = useMemo(
+    () => GROUPS.map((group) => ({ value: group.id, label: group.name })),
+    [],
+  );
+  const userOpts = useMemo(
+    () =>
+      USERS.map((user) => ({
+        value: user.id,
+        label: `${user.name} — ${user.email}`,
+      })),
+    [],
+  );
 
   const handleGroupsChange = (value) => {
     setSharedGroupIds(value);
     onChange?.({
       sharedGroupIds: value,
       giftOnlyUserIds,
-      canManageRecipients
+      canManageRecipients,
     });
   };
 
@@ -41,7 +52,7 @@ export default function Recipients({ onChange }) {
     onChange?.({
       sharedGroupIds,
       giftOnlyUserIds: value,
-      canManageRecipients
+      canManageRecipients,
     });
   };
 
@@ -50,31 +61,37 @@ export default function Recipients({ onChange }) {
     onChange?.({
       sharedGroupIds,
       giftOnlyUserIds,
-      canManageRecipients: value
+      canManageRecipients: value,
     });
   };
 
   return (
-    <Section title="Recipients">
-      <Subsection title="Recipients">
-        <FieldRow
-          label="Shared Groups"
-          htmlFor="sharedGroups"
-          help="Leave blank to not share any groups"
-        >
-          <Select id="sharedGroups" multiple value={sharedGroupIds} onChange={handleGroupsChange} options={groupOpts} />
-        </FieldRow>
-      </Subsection>
+    <section className="flex flex-row gap-4 w-full">
+      <SectionDetails
+        title={"Recipients"}
+        description={"Select who can send and receive gifts on this team."}
+      />
+    </section>
+    // <Section title="Recipients">
+    //   <Subsection title="Recipients">
+    //     <FieldRow
+    //       label="Shared Groups"
+    //       htmlFor="sharedGroups"
+    //       help="Leave blank to not share any groups"
+    //     >
+    //       <Select id="sharedGroups" multiple value={sharedGroupIds} onChange={handleGroupsChange} options={groupOpts} />
+    //     </FieldRow>
+    //   </Subsection>
 
-      <Subsection title="Permissions">
-        <FieldRow label="Gift-only users" htmlFor="giftOnlyUsers">
-          <Select id="giftOnlyUsers" multiple value={giftOnlyUserIds} onChange={handleUsersChange} options={userOpts} />
-        </FieldRow>
+    //   <Subsection title="Permissions">
+    //     <FieldRow label="Gift-only users" htmlFor="giftOnlyUsers">
+    //       <Select id="giftOnlyUsers" multiple value={giftOnlyUserIds} onChange={handleUsersChange} options={userOpts} />
+    //     </FieldRow>
 
-        <FieldRow label="Manage Recipients" htmlFor="manageRecipients" help="Users with the gift-only permission profile will be able to manage recipients.">
-          <Toggle id="manageRecipients" checked={canManageRecipients} onChange={handleManageRecipientsChange} label="Allow managing recipients" />
-        </FieldRow>
-      </Subsection>
-    </Section>
+    //     <FieldRow label="Manage Recipients" htmlFor="manageRecipients" help="Users with the gift-only permission profile will be able to manage recipients.">
+    //       <Toggle id="manageRecipients" checked={canManageRecipients} onChange={handleManageRecipientsChange} label="Allow managing recipients" />
+    //     </FieldRow>
+    //   </Subsection>
+    // </Section>
   );
 }

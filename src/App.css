@@ -6,17 +6,22 @@
 @custom-variant dark (&:is(.dark *));
 
 .app {
-  color: #353c4e;
-  background: #f0f2f4;
   display: flex;
   flex-direction: column;
   justify-content: center;
   height: 100%;
+  gap: 40px;
+}
+
+@theme {
+  --color-primary-black: #171717;
+  --color-primary-gray: #766c6c;
+  --text-headingTwo: 2.5rem;
 }
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Inter Variable', sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -64,7 +69,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.491 0.27 292.581);
+  --primary: oklch(0.5541 0.2795 295.4);
   --primary-foreground: oklch(0.969 0.016 293.756);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
@@ -99,7 +104,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.432 0.232 292.759);
+  --primary: oklch(0.5541 0.2795 295.4);
   --primary-foreground: oklch(0.969 0.016 293.756);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);

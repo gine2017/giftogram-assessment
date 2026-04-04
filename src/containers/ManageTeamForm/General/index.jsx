@@ -4,6 +4,7 @@ import Subsection from "../../../components/Subsection";
 import FieldRow from "../../../components/FieldRow";
 import TextInput from "../../../components/TextInput";
 import TextArea from "../../../components/TextArea";
+import SectionDetails from "@/components/SectionDetails";
 
 export default function General({ onChange }) {
   const [teamName, setTeamName] = useState("");
@@ -22,15 +23,21 @@ export default function General({ onChange }) {
   };
 
   return (
-    <Section title="General">
-      <Subsection title="Details">
-        <FieldRow label="Team Name" htmlFor="teamName" help={nameInvalid ? "Team name is required" : undefined}>
-          <TextInput id="teamName" value={teamName} onChange={handleTeamNameChange} aria-invalid={nameInvalid} />
-        </FieldRow>
-        <FieldRow label="Description" htmlFor="teamDesc">
-          <TextArea id="teamDesc" rows={3} value={description} onChange={handleDescriptionChange} />
-        </FieldRow>
-      </Subsection>
-    </Section>
+    <section className="flex flex-row gap-4 w-full">
+      <SectionDetails
+        title={"General"}
+        description={"Name your team and add a description."}
+      />
+    </section>
+    // <Section title="General">
+    //   <Subsection title="Details">
+    //     <FieldRow label="Team Name" htmlFor="teamName" help={nameInvalid ? "Team name is required" : undefined}>
+    //       <TextInput id="teamName" value={teamName} onChange={handleTeamNameChange} aria-invalid={nameInvalid} />
+    //     </FieldRow>
+    //     <FieldRow label="Description" htmlFor="teamDesc">
+    //       <TextArea id="teamDesc" rows={3} value={description} onChange={handleDescriptionChange} />
+    //     </FieldRow>
+    //   </Subsection>
+    // </Section>
   );
 }
