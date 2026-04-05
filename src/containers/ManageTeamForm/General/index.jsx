@@ -1,7 +1,4 @@
 import { useState } from "react";
-import Section from "../../../components/Section";
-import Subsection from "../../../components/Subsection";
-import FieldRow from "../../../components/FieldRow";
 import TextInput from "../../../components/TextInput";
 import TextArea from "../../../components/TextArea";
 import SectionDetails from "@/components/SectionDetails";
@@ -50,15 +47,5 @@ export default function General({ onChange }) {
         />
       </FieldGroup>
     </section>
-    // <Section title="General">
-    //   <Subsection title="Details">
-    //     <FieldRow label="Team Name" htmlFor="teamName" help={nameInvalid ? "Team name is required" : undefined}>
-    //       <TextInput id="teamName" value={teamName} onChange={handleTeamNameChange} aria-invalid={nameInvalid} />
-    //     </FieldRow>
-    //     <FieldRow label="Description" htmlFor="teamDesc">
-    //       <TextArea id="teamDesc" rows={3} value={description} onChange={handleDescriptionChange} />
-    //     </FieldRow>
-    //   </Subsection>
-    // </Section>
   );
 }
