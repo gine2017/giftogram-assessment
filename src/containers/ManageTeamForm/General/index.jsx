@@ -5,6 +5,7 @@ import FieldRow from "../../../components/FieldRow";
 import TextInput from "../../../components/TextInput";
 import TextArea from "../../../components/TextArea";
 import SectionDetails from "@/components/SectionDetails";
+import { FieldGroup } from "@/components/ui/field";
 
 export default function General({ onChange }) {
   const [teamName, setTeamName] = useState("");
@@ -23,11 +24,20 @@ export default function General({ onChange }) {
   };
 
   return (
-    <section className="flex flex-row gap-4 w-full">
+    <section className="flex flex-row gap-16 w-full">
       <SectionDetails
         title={"General"}
         description={"Name your team and add a description."}
       />
+      <FieldGroup className={"flex flex-col gap-6"}>
+        <TextInput
+          label={"Team name"}
+          placeholder={"Enter team name"}
+          className="p-5"
+          name={"team-name"}
+        />
+        <TextArea label={"Description"} placeholder={"Enter Description"} />
+      </FieldGroup>
     </section>
     // <Section title="General">
     //   <Subsection title="Details">

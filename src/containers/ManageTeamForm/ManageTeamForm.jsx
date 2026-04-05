@@ -47,7 +47,11 @@ export default function ManageTeamForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="  flex flex-col gap-10 ">
+    <form
+      onSubmit={onSubmit}
+      className=" flex flex-col gap-10 overflow-x-hidden
+"
+    >
       <FormTitle>Create Team</FormTitle>
 
       <General onChange={setGeneralData} />
