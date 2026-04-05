@@ -78,7 +78,7 @@ export default function ManageTeamForm() {
             <DialogDescription>
               <Status
                 variant="success"
-                title={"Your team details were sucessfulyl saved"}
+                title={"Your team details were sucessfully saved."}
               />
             </DialogDescription>
           </DialogHeader>

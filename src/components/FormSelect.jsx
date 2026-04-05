@@ -1,4 +1,4 @@
-import { Field, FieldLabel } from "./ui/field";
+import { Field, FieldLabel, FieldDescription } from "./ui/field";
 import { MultiSelect } from "./ui/multi-select";
 
 export default function FormSelect({
@@ -8,6 +8,7 @@ export default function FormSelect({
   label,
   className,
   defaultValues,
+  descripton = "",
 }) {
   return (
     <Field>
@@ -20,6 +21,7 @@ export default function FormSelect({
         onValueChange={onChange}
         defaultValue={defaultValues}
       />
+      <FieldDescription>{descripton}</FieldDescription>
     </Field>
   );
 }

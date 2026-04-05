@@ -79,6 +79,7 @@ export default function Recipients({ onChange }) {
             label={"Shared Groups"}
             onChange={handleGroupsChange}
             defaultValues={sharedGroupIds}
+            descripton="Leave blank to not share any groups"
           />
           <FormSelect
             options={userOpts}

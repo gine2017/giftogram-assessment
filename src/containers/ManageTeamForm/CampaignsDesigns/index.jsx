@@ -72,6 +72,7 @@ export function CampaignsDesigns({ onChange }) {
           label={"Shared Campaigns"}
           onChange={handleCampaignsChange}
           defaultValues={sharedCampaignIds}
+          descripton="If you do not share a campaign, users can create their own."
         />
         <ToggableCard
           title={"Allow Giftogram's stock gift card designs"}

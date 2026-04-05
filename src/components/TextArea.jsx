@@ -1,4 +1,4 @@
-import { Field, FieldError, FieldLabel } from "./ui/field";
+import { Field, FieldLabel, FieldDescription } from "./ui/field";
 import { Textarea } from "./ui/textarea";
 
 export default function TextArea({
@@ -7,6 +7,7 @@ export default function TextArea({
   label,
   name,
   onChange,
+  description = "",
 }) {
   return (
     <Field>
@@ -16,6 +17,7 @@ export default function TextArea({
         className={`border border-1 border-primary-gray ${className}`}
         onChange={onChange}
       />
+      <FieldDescription>{description}</FieldDescription>
     </Field>
   );
 }

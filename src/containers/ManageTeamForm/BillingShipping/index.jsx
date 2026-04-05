@@ -68,6 +68,7 @@ export default function BillingShipping({ onChange }) {
           label={"Shipping Address"}
           onChange={handleAddressesChange}
           defaultValues={sharedAddressIds}
+          descripton="Leave blank to not share any addresses."
         />
         <ToggableCard
           title={"Only allow checkout with deposited funds"}
