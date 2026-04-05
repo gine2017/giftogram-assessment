@@ -2,13 +2,16 @@ import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldGroup,
-  FieldLabel,
   FieldTitle,
 } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
 
-export default function ToggableCard({ title, description, className }) {
+export default function ToggableCard({
+  title,
+  description,
+  className,
+  onSwitch,
+}) {
   return (
     <Field
       orientation="horizontal"
@@ -18,7 +21,7 @@ export default function ToggableCard({ title, description, className }) {
         <FieldTitle>{title}</FieldTitle>
         <FieldDescription>{description}</FieldDescription>
       </FieldContent>
-      <Switch id="switch-share" />
+      <Switch id="switch-share" onCheckedChange={onSwitch} />
     </Field>
   );
 }

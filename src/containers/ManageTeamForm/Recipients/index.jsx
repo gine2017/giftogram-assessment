@@ -1,8 +1,4 @@
 import { useState, useMemo } from "react";
-import Section from "../../../components/Section";
-import Subsection from "../../../components/Subsection";
-import FieldRow from "../../../components/FieldRow";
-import Toggle from "../../../components/Toggle";
 import SectionDetails from "@/components/SectionDetails";
 import { FieldGroup } from "@/components/ui/field";
 import FormSelect from "@/components/FormSelect";
@@ -81,11 +77,15 @@ export default function Recipients({ onChange }) {
             options={groupOpts}
             placeholder="Select a group"
             label={"Shared Groups"}
+            onChange={handleGroupsChange}
+            defaultValues={sharedGroupIds}
           />
           <FormSelect
             options={userOpts}
             placeholder="Select gift-only users"
             label={"Permissions"}
+            onChange={handleUsersChange}
+            defaultValues={giftOnlyUserIds}
           />
         </FieldGroup>
         <ToggableCard
@@ -93,29 +93,11 @@ export default function Recipients({ onChange }) {
           description={
             "Users with the gift-only permission profile will be able to manage recipients."
           }
+          onSwitch={(checked) => {
+            handleManageRecipientsChange(checked);
+          }}
         />
       </div>
     </section>
-    // <Section title="Recipients">
-    //   <Subsection title="Recipients">
-    //     <FieldRow
-    //       label="Shared Groups"
-    //       htmlFor="sharedGroups"
-    //       help="Leave blank to not share any groups"
-    //     >
-    //       <Select id="sharedGroups" multiple value={sharedGroupIds} onChange={handleGroupsChange} options={groupOpts} />
-    //     </FieldRow>
-    //   </Subsection>
-
-    //   <Subsection title="Permissions">
-    //     <FieldRow label="Gift-only users" htmlFor="giftOnlyUsers">
-    //       <Select id="giftOnlyUsers" multiple value={giftOnlyUserIds} onChange={handleUsersChange} options={userOpts} />
-    //     </FieldRow>
-
-    //     <FieldRow label="Manage Recipients" htmlFor="manageRecipients" help="Users with the gift-only permission profile will be able to manage recipients.">
-    //       <Toggle id="manageRecipients" checked={canManageRecipients} onChange={handleManageRecipientsChange} label="Allow managing recipients" />
-    //     </FieldRow>
-    //   </Subsection>
-    // </Section>
   );
 }

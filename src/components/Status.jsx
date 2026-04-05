@@ -32,17 +32,3 @@ export default function Status({ variant = "info", title }) {
     </div>
   );
 }
-
-/**
- *    <div
-      style={{
-        border: `1px solid ${colors[tone]}`,
-        background: "#f8fafc",
-        color: colors[tone],
-        padding: 8,
-        borderRadius: 6,
-      }}
-    >
-      {children}
-    </div>
- */
