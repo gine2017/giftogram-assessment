@@ -21,7 +21,7 @@ export default function ManageTeamForm() {
     const payload = {
       general: {
         teamName: generalData.teamName,
-        description: generalData.description,
+        description: generalData?.description,
       },
       recipients: {
         sharedGroupIds: recipientsData.sharedGroupIds || [],
@@ -49,7 +49,7 @@ export default function ManageTeamForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className=" flex flex-col gap-10 overflow-x-hidden
+      className=" flex flex-col gap-10 overflow-x-hidden p-1
 "
     >
       <FormTitle>Create Team</FormTitle>

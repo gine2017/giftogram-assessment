@@ -35,8 +35,19 @@ export default function General({ onChange }) {
           placeholder={"Enter team name"}
           className="p-5"
           name={"team-name"}
+          onChange={(e) => {
+            handleTeamNameChange(e);
+          }}
+          required
+          requiredText="Team name required"
         />
-        <TextArea label={"Description"} placeholder={"Enter Description"} />
+        <TextArea
+          label={"Description"}
+          placeholder={"Enter Description"}
+          onChange={(e) => {
+            handleDescriptionChange(e);
+          }}
+        />
       </FieldGroup>
     </section>
     // <Section title="General">

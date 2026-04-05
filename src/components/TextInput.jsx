@@ -1,4 +1,4 @@
-import { Field, FieldError, FieldLabel } from "./ui/field";
+import { Field, FieldLabel, FieldDescription } from "./ui/field";
 import { Input } from "./ui/input";
 
 export default function TextInput({
@@ -7,15 +7,22 @@ export default function TextInput({
   label,
   name,
   onChange,
+  required = false,
+  requiredText = "",
 }) {
   return (
     <Field>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+      <FieldLabel htmlFor={name}>
+        {required && <span className="text-destructive">*</span>}
+        {label}
+      </FieldLabel>
       <Input
         placeholder={placeholder}
-        className={`border border-1 border-primary-gray ${className}`}
+        className={`border border-1 border-primary-gray focus:outline-2 focus:outline-violet-500 focus:outline-offset-2 ${className}`}
         onChange={onChange}
+        required={required}
       />
+      <FieldDescription>{requiredText}</FieldDescription>
     </Field>
   );
 }
