@@ -18,7 +18,7 @@ export default function ToggableCard({
       className={`border border-1 border-primary-gray p-4 rounded-lg ${className}`}
     >
       <FieldContent>
-        <FieldTitle>{title}</FieldTitle>
+        <FieldTitle className={"text-base"}>{title}</FieldTitle>
         <FieldDescription>{description}</FieldDescription>
       </FieldContent>
       <Switch id="switch-share" onCheckedChange={onSwitch} />

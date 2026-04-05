@@ -51,44 +51,48 @@ export default function BillingShipping({ onChange }) {
   };
 
   return (
-    <section className="flex flex-row gap-16 w-full">
-      <SectionDetails
-        title={"Billing & Shipping"}
-        description={"Set up how your team pays and where gifts ship."}
-      >
-        <Status
-          variant="warning"
-          title={"Please contact us to activate credit card usage."}
-        />
-      </SectionDetails>
-      <FieldGroup className={"flex flex-col gap-6 "}>
-        <FormSelect
-          options={addressOpts}
-          placeholder="Select an address"
-          label={"Shipping Address"}
-          onChange={handleAddressesChange}
-          defaultValues={sharedAddressIds}
-          descripton="Leave blank to not share any addresses."
-        />
-        <ToggableCard
-          title={"Only allow checkout with deposited funds"}
-          description={
-            "If enabled, users will not be prompted for a credit card at checkout."
-          }
-          onSwitch={(checked) => {
-            handleDepositedFundsChange(checked);
-          }}
-        />
-        <ToggableCard
-          title={"Do not share payment cards amongst team"}
-          description={
-            "If checked, users may only use their own credit or debit cards."
-          }
-          onSwitch={(checked) => {
-            handlePaymentCardsChange(checked);
-          }}
-        />
-      </FieldGroup>
+    <section className="flex flex-col gap-8 md:flex-row md:gap-16 w-full">
+      <div className="md:w-1/3">
+        <SectionDetails
+          title={"Billing & Shipping"}
+          description={"Set up how your team pays and where gifts ship."}
+        >
+          <Status
+            variant="warning"
+            title={"Please contact us to activate credit card usage."}
+          />
+        </SectionDetails>
+      </div>
+      <div className="md:w-2/3 min-w-0">
+        <FieldGroup className={"flex flex-col gap-6 "}>
+          <FormSelect
+            options={addressOpts}
+            placeholder="Select an address"
+            label={"Shipping Address"}
+            onChange={handleAddressesChange}
+            defaultValues={sharedAddressIds}
+            descripton="Leave blank to not share any addresses."
+          />
+          <ToggableCard
+            title={"Only allow checkout with deposited funds"}
+            description={
+              "If enabled, users will not be prompted for a credit card at checkout."
+            }
+            onSwitch={(checked) => {
+              handleDepositedFundsChange(checked);
+            }}
+          />
+          <ToggableCard
+            title={"Do not share payment cards amongst team"}
+            description={
+              "If checked, users may only use their own credit or debit cards."
+            }
+            onSwitch={(checked) => {
+              handlePaymentCardsChange(checked);
+            }}
+          />
+        </FieldGroup>
+      </div>
     </section>
   );
 }

@@ -5,18 +5,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-.app {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  gap: 40px;
-}
-
 @theme {
   --color-primary-black: #171717;
   --color-primary-gray: #766c6c;
-  --text-headingTwo: 2.5rem;
+  --text-mobile-heading-one: 1.75rem;
 }
 
 @theme inline {
@@ -63,7 +55,6 @@
 }
 
 :root {
-  overflow-x: hidden;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
