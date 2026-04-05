@@ -21,7 +21,7 @@ export default function ManageTeamForm() {
     const payload = {
       general: {
         teamName: generalData.teamName,
-        description: generalData.description
+        description: generalData.description,
       },
       recipients: {
         sharedGroupIds: recipientsData.sharedGroupIds || [],
@@ -37,7 +37,8 @@ export default function ManageTeamForm() {
       },
       billingShipping: {
         onlyDepositedFunds: billingShippingData.onlyDepositedFunds || false,
-        dontSharePaymentCards: billingShippingData.dontSharePaymentCards || false,
+        dontSharePaymentCards:
+          billingShippingData.dontSharePaymentCards || false,
         sharedAddressIds: billingShippingData.sharedAddressIds || [],
       },
     };
@@ -46,17 +47,19 @@ export default function ManageTeamForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ maxWidth: 900, margin: "0 auto", padding: 16, fontFamily: "system-ui, Arial" }}>
-      <FormTitle>
-        Create Team
-      </FormTitle>
+    <form
+      onSubmit={onSubmit}
+      className=" flex flex-col gap-10 overflow-x-hidden
+"
+    >
+      <FormTitle>Create Team</FormTitle>
 
       <General onChange={setGeneralData} />
       <Recipients onChange={setRecipientsData} />
       <CampaignsDesigns onChange={setCampaignsDesignsData} />
       <BillingShipping onChange={setBillingShippingData} />
 
-      <FormFooter disabled={nameInvalid} buttonText='Create Team' />
+      <FormFooter disabled={nameInvalid} buttonText="Create Team" />
     </form>
   );
 }
