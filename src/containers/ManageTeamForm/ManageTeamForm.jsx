@@ -5,12 +5,25 @@ import { CampaignsDesigns } from "./CampaignsDesigns";
 import BillingShipping from "./BillingShipping";
 import FormTitle from "../../components/Title";
 import FormFooter from "../../components/FormFooter";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import Status from "@/components/Status";
 
 export default function ManageTeamForm() {
   const [generalData, setGeneralData] = useState({});
   const [recipientsData, setRecipientsData] = useState({});
   const [campaignsDesignsData, setCampaignsDesignsData] = useState({});
   const [billingShippingData, setBillingShippingData] = useState({});
+  const [showTeamDetailsDialog, setShowTeamDetailsDialog] = useState(false);
+  const [finalTeamData, setFinalTeamData] = useState({});
 
   const nameInvalid = !generalData.teamName?.trim();
 
@@ -42,24 +55,51 @@ export default function ManageTeamForm() {
         sharedAddressIds: billingShippingData.sharedAddressIds || [],
       },
     };
-
-    alert("Created team with payload:\n" + JSON.stringify(payload, null, 2));
+    setShowTeamDetailsDialog(true);
+    setFinalTeamData(payload);
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className=" flex flex-col gap-10 overflow-x-hidden p-1
-"
-    >
-      <FormTitle>Create Team</FormTitle>
+    <>
+      <form
+        onSubmit={onSubmit}
+        className=" flex flex-col gap-10 overflow-x-hidden p-1"
+      >
+        <FormTitle>Create Team</FormTitle>
 
-      <General onChange={setGeneralData} />
-      <Recipients onChange={setRecipientsData} />
-      <CampaignsDesigns onChange={setCampaignsDesignsData} />
-      <BillingShipping onChange={setBillingShippingData} />
+        <General onChange={setGeneralData} />
+        <Recipients onChange={setRecipientsData} />
+        <CampaignsDesigns onChange={setCampaignsDesignsData} />
+        <BillingShipping onChange={setBillingShippingData} />
 
-      <FormFooter disabled={nameInvalid} buttonText="Create Team" />
-    </form>
+        <FormFooter disabled={nameInvalid} buttonText="Create Team" />
+      </form>
+      <Dialog open={showTeamDetailsDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Team Created!</DialogTitle>
+            <DialogDescription>
+              <Status
+                variant="success"
+                title={"Your team details were sucessfulyl saved"}
+              />
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col w-">
+            {JSON.stringify(finalTeamData, null, 3)}
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button
+                variant="outline"
+                onClick={() => setShowTeamDetailsDialog(false)}
+              >
+                Close
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
