@@ -38,7 +38,7 @@ export default function General({ onChange }) {
               handleTeamNameChange(e);
             }}
             required
-            requiredText="Team name required"
+            requiredText="Team name required."
           />
           <TextArea
             label={"Description"}

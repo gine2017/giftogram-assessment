@@ -81,7 +81,7 @@ export default function Recipients({ onChange }) {
               placeholder="Select a group"
               label={"Shared Groups"}
               onChange={handleGroupsChange}
-              descripton="Leave blank to not share any groups"
+              descripton="Leave blank to not share any groups."
               className="w-full"
               name={"select-group"}
             />
