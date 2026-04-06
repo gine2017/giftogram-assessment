@@ -72,6 +72,7 @@ export default function BillingShipping({ onChange }) {
             onChange={handleAddressesChange}
             defaultValues={sharedAddressIds}
             descripton="Leave blank to not share any addresses."
+            name={"select-address"}
           />
           <ToggableCard
             title={"Only allow checkout with deposited funds"}
@@ -81,6 +82,7 @@ export default function BillingShipping({ onChange }) {
             onSwitch={(checked) => {
               handleDepositedFundsChange(checked);
             }}
+            id={"allow-deposited-funds"}
           />
           <ToggableCard
             title={"Do not share payment cards amongst team"}
@@ -90,6 +92,7 @@ export default function BillingShipping({ onChange }) {
             onSwitch={(checked) => {
               handlePaymentCardsChange(checked);
             }}
+            id={"reject-shared-payment-cards"}
           />
         </FieldGroup>
       </div>

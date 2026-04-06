@@ -14,12 +14,14 @@ export default function FormSelect({
   label,
   className = "",
   descripton = "",
+  name,
 }) {
   return (
     <Field>
-      <FieldLabel>{label}</FieldLabel>
+      <FieldLabel htmlFor={name}>{label}</FieldLabel>
       <MultiSelect onValuesChange={onChange}>
         <MultiSelectTrigger
+          id={name}
           className={` border border-1 border-primary-gray focus:border-primary focus:ring focus:ring-4 focus:ring-primary/50   ${className}`}
         >
           <MultiSelectValue placeholder={placeholder} overflowBehavior="wrap" />
@@ -27,7 +29,9 @@ export default function FormSelect({
         <MultiSelectContent>
           <MultiSelectGroup>
             {options.map((opt) => (
-              <MultiSelectItem value={opt.value}>{opt.label}</MultiSelectItem>
+              <MultiSelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </MultiSelectItem>
             ))}
           </MultiSelectGroup>
         </MultiSelectContent>

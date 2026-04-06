@@ -16,6 +16,7 @@ export default function TextArea({
         placeholder={placeholder}
         className={`border border-1 border-primary-gray ${className}`}
         onChange={onChange}
+        id={name}
       />
       <FieldDescription>{description}</FieldDescription>
     </Field>

@@ -11,6 +11,7 @@ export default function ToggableCard({
   description,
   className,
   onSwitch,
+  id,
 }) {
   return (
     <Field
@@ -21,7 +22,7 @@ export default function ToggableCard({
         <FieldTitle className={"text-base"}>{title}</FieldTitle>
         <FieldDescription>{description}</FieldDescription>
       </FieldContent>
-      <Switch id="switch-share" onCheckedChange={onSwitch} />
+      <Switch id={id} onCheckedChange={onSwitch} aria-label={title} />
     </Field>
   );
 }

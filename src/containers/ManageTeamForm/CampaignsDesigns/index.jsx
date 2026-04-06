@@ -75,6 +75,7 @@ export function CampaignsDesigns({ onChange }) {
             label={"Shared Campaigns"}
             onChange={handleCampaignsChange}
             descripton="If you do not share a campaign, users can create their own."
+            name={"select-campaign"}
           />
           <ToggableCard
             title={"Allow Giftogram's stock gift card designs"}
@@ -84,6 +85,7 @@ export function CampaignsDesigns({ onChange }) {
             onSwitch={(checked) => {
               handleStockDesignsChange(checked);
             }}
+            id={"allow-stock-designs"}
           />
           <ToggableCard
             title={"Share custom gift card designs with this team"}
@@ -93,6 +95,7 @@ export function CampaignsDesigns({ onChange }) {
             onSwitch={(checked) => {
               handleCustomDesignsChange(checked);
             }}
+            id={"share-custom-designs"}
           />
         </FieldGroup>
       </div>

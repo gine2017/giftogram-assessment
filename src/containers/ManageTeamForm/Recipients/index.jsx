@@ -83,6 +83,7 @@ export default function Recipients({ onChange }) {
               onChange={handleGroupsChange}
               descripton="Leave blank to not share any groups"
               className="w-full"
+              name={"select-group"}
             />
             <FormSelect
               options={userOpts}
@@ -90,6 +91,7 @@ export default function Recipients({ onChange }) {
               label={"Permissions"}
               onChange={handleUsersChange}
               className="w-full"
+              name={"select-permissions"}
             />
           </FieldGroup>
           <ToggableCard
@@ -100,6 +102,7 @@ export default function Recipients({ onChange }) {
             onSwitch={(checked) => {
               handleManageRecipientsChange(checked);
             }}
+            id={"allow-managing-recipients"}
           />
         </div>
       </div>

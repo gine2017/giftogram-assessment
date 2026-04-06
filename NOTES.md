@@ -97,4 +97,5 @@ React, Vite, shadcn/ui, Tailwind CSS, Radix UI, Lucide icons, WDS MultiSelect. S
 
 _This is how I look when someone disagrees with me about putting the milk before the cereal 🥣_
 
-[gif here]
+![[gif here]](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdXVid2hqMDR4NXhsajY2YzZvdDV5Y3dsdTU4OWxxcnk3cW4zMDltaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dUQCv3Rwe796g1mTPs/giphy.gif)
+![[gif here]](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExenBvbG1xN2tqbXhxb2xnbnllMWc3bWF2dG8zOTQ3NDdkdHg4MndnbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MMGx2wau5mRE1eP5ap/giphy.gif)

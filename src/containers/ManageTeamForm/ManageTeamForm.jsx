@@ -60,11 +60,8 @@ export default function ManageTeamForm() {
   }
 
   return (
-    <div className=" overflow-x-hidden">
-      <form
-        onSubmit={onSubmit}
-        className=" flex flex-col gap-8 md:gap-10 p-1overflow-x-hidden"
-      >
+    <>
+      <form onSubmit={onSubmit} className=" flex flex-col gap-8 md:gap-10 p-1">
         <FormTitle>Create Team</FormTitle>
 
         <General onChange={setGeneralData} />
@@ -74,7 +71,10 @@ export default function ManageTeamForm() {
 
         <FormFooter disabled={nameInvalid} buttonText="Create Team" />
       </form>
-      <Dialog open={showTeamDetailsDialog}>
+      <Dialog
+        open={showTeamDetailsDialog}
+        onOpenChange={setShowTeamDetailsDialog}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Team Created!</DialogTitle>
@@ -102,6 +102,6 @@ export default function ManageTeamForm() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

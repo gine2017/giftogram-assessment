@@ -8,8 +8,6 @@ export default function General({ onChange }) {
   const [teamName, setTeamName] = useState("");
   const [description, setDescription] = useState("");
 
-  const nameInvalid = !teamName.trim();
-
   const handleTeamNameChange = (e) => {
     setTeamName(e.target.value);
     onChange?.({ teamName: e.target.value, description });
@@ -48,6 +46,7 @@ export default function General({ onChange }) {
             onChange={(e) => {
               handleDescriptionChange(e);
             }}
+            name={"description"}
           />
         </FieldGroup>
       </div>
