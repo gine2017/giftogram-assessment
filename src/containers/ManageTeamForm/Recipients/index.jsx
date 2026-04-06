@@ -64,7 +64,7 @@ export default function Recipients({ onChange }) {
   };
 
   return (
-    <section className="flex flex-col gap-8 md:flex-row md:gap-16 w-full">
+    <section className="flex flex-col gap-8 md:flex-row md:gap-16 w-full p-2">
       <div className="md:w-1/3">
         <SectionDetails
           title={"Recipients"}
@@ -81,15 +81,15 @@ export default function Recipients({ onChange }) {
               placeholder="Select a group"
               label={"Shared Groups"}
               onChange={handleGroupsChange}
-              defaultValues={sharedGroupIds}
               descripton="Leave blank to not share any groups"
+              className="w-full"
             />
             <FormSelect
               options={userOpts}
               placeholder="Select gift-only users"
               label={"Permissions"}
               onChange={handleUsersChange}
-              defaultValues={giftOnlyUserIds}
+              className="w-full"
             />
           </FieldGroup>
           <ToggableCard
