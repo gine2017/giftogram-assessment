@@ -2,13 +2,13 @@
 
 **Name:** Regine Thimothée
 
-**Time to Complete:** ~19 hours across 3 days
+**Time to Complete:** ~20 hours across 3 days
 
 | Day      | Focus                                                       | Time   |
 | -------- | ----------------------------------------------------------- | ------ |
 | Friday   | Research, inspiration, sketching, wireframes & final mockup | ~7 hrs |
 | Saturday | Component architecture, functionality & full desktop build  | ~8 hrs |
-| Sunday   | Responsive design, cleanup & submission prep                | ~4 hrs |
+| Sunday   | Responsive design, cleanup & submission prep                | ~5 hrs |
 
 ---
 
@@ -63,7 +63,7 @@ On the topic of TypeScript, I kept this in JSX since the assessment was in plain
 
 ### Form Components & UX
 
-The original select components were visually ambiguous, labels appeared beside inputs rather than above them, and the elements looked more like static lists than interactive controls. I replaced them with shadcn components for consistency and familiarity, and used the [WDS MultiSelect](https://github.com/webdevsimplified/react-select) community component (built on shadcn primitives) for fields where multiple selections made more semantic sense given the underlying data structure.
+The original select components were visually ambiguous, labels appeared beside inputs rather than above them, and the elements looked more like static lists than interactive controls. I replaced them with shadcn components for consistency and familiarity, and used the [WDS MultiSelect](https://wds-shadcn-registry.netlify.app/components/multi-select/) (built on shadcn primitives) for fields where multiple selections made more semantic sense given the underlying data structure.
 
 Checkboxes were replaced with toggles where the language implied a clear on/off state, phrases like "If enabled..." and "Allow..." map more naturally to a toggle interaction than a checkbox.
 
@@ -87,11 +87,11 @@ The form is fully responsive across mobile, tablet, and desktop. The two-column 
 
 ### Known Issue
 
-During development I encountered a horizontal overflow bug on mobile caused by the Radix UI portal used by the sersavan community MultiSelect component (an open source component built on shadcn primitives). After significant debugging (screenshot in `design-spec/`) I identified it was related to the component's internal width calculations rendering outside the DOM tree. I swapped it for the [WDS MultiSelect](https://wds-shadcn-registry.vercel.app) from Web Dev Simplified's shadcn registry, which resolved the issue cleanly. Given more time I would investigate a fully custom accessible multi-select to eliminate the third-party dependency entirely.
+During development I encountered a horizontal overflow bug on mobile caused by the Radix UI portal used by the sersavan community MultiSelect component (an open source component built on shadcn primitives). After significant debugging (screenshot in `design-spec/`) I identified it was related to the component's internal width calculations rendering outside the DOM tree. I swapped it for the [WDS MultiSelect](https://wds-shadcn-registry.netlify.app/components/multi-select/) from Web Dev Simplified's shadcn registry, which resolved the issue cleanly. Given more time I would investigate a fully custom accessible multi-select to eliminate the third-party dependency entirely.
 
 ### Tech Stack
 
-React, Vite, shadcn/ui, Tailwind CSS, Radix UI, Lucide icons, WDS MultiSelect. Shadcn and community components were used intentionally, shipping something polished within a reasonable timeframe is a product skill in itself.
+React, Vite, shadcn/ui, Tailwind CSS, Radix UI, Lucide icons, WDS MultiSelect. Shadcn components were used intentionally, shipping something polished within a reasonable timeframe is a product skill in itself.
 
 ---
 
