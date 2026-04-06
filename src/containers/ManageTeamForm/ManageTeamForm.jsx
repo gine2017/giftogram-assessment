@@ -61,7 +61,7 @@ export default function ManageTeamForm() {
 
   return (
     <>
-      <form onSubmit={onSubmit} className=" flex flex-col gap-10  p-1">
+      <form onSubmit={onSubmit} className=" flex flex-col gap-8 md:gap-10 p-1">
         <FormTitle>Create Team</FormTitle>
 
         <General onChange={setGeneralData} />
@@ -71,19 +71,24 @@ export default function ManageTeamForm() {
 
         <FormFooter disabled={nameInvalid} buttonText="Create Team" />
       </form>
-      <Dialog open={showTeamDetailsDialog}>
+      <Dialog
+        open={showTeamDetailsDialog}
+        onOpenChange={setShowTeamDetailsDialog}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Team Created!</DialogTitle>
             <DialogDescription>
               <Status
                 variant="success"
-                title={"Your team details were sucessfulyl saved"}
+                title={"Your team details were successfully saved."}
               />
             </DialogDescription>
           </DialogHeader>
           <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
-            <pre>{JSON.stringify(finalTeamData, null, 3)}</pre>
+            <pre className="whitespace-pre-wrap overflow-x-hidden">
+              {JSON.stringify(finalTeamData, null, 3)}
+            </pre>
           </div>
           <DialogFooter>
             <DialogClose asChild>

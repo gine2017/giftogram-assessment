@@ -21,6 +21,7 @@ export default function TextInput({
         className={`border border-1 border-primary-gray focus:outline-2 focus:outline-violet-500 focus:outline-offset-2 ${className}`}
         onChange={onChange}
         required={required}
+        id={name}
       />
       <FieldDescription>{requiredText}</FieldDescription>
     </Field>

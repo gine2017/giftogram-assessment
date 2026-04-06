@@ -64,39 +64,47 @@ export default function Recipients({ onChange }) {
   };
 
   return (
-    <section className="flex flex-row gap-16 w-full">
-      <SectionDetails
-        title={"Recipients"}
-        description={
-          "Manage shared groups, permissions, and who can send and receive gifts on this team."
-        }
-      />
-      <div className="flex flex-col gap-6 w-full">
-        <FieldGroup className={"flex flex-row gap-6 "}>
-          <FormSelect
-            options={groupOpts}
-            placeholder="Select a group"
-            label={"Shared Groups"}
-            onChange={handleGroupsChange}
-            defaultValues={sharedGroupIds}
-          />
-          <FormSelect
-            options={userOpts}
-            placeholder="Select gift-only users"
-            label={"Permissions"}
-            onChange={handleUsersChange}
-            defaultValues={giftOnlyUserIds}
-          />
-        </FieldGroup>
-        <ToggableCard
-          title={"Allow managing recipients"}
+    <section className="flex flex-col gap-8 md:flex-row md:gap-16 w-full p-2">
+      <div className="md:w-1/3">
+        <SectionDetails
+          title={"Recipients"}
           description={
-            "Users with the gift-only permission profile will be able to manage recipients."
+            "Manage shared groups, permissions, and who can send and receive gifts on this team."
           }
-          onSwitch={(checked) => {
-            handleManageRecipientsChange(checked);
-          }}
         />
+      </div>
+      <div className="md:w-2/3 min-w-0">
+        <div className="flex flex-col gap-6 w-full">
+          <FieldGroup className={"flex flex-col md:flex-row gap-6 "}>
+            <FormSelect
+              options={groupOpts}
+              placeholder="Select a group"
+              label={"Shared Groups"}
+              onChange={handleGroupsChange}
+              descripton="Leave blank to not share any groups."
+              className="w-full"
+              name={"select-group"}
+            />
+            <FormSelect
+              options={userOpts}
+              placeholder="Select gift-only users"
+              label={"Permissions"}
+              onChange={handleUsersChange}
+              className="w-full"
+              name={"select-permissions"}
+            />
+          </FieldGroup>
+          <ToggableCard
+            title={"Allow managing recipients"}
+            description={
+              "Users with the gift-only permission profile will be able to manage recipients."
+            }
+            onSwitch={(checked) => {
+              handleManageRecipientsChange(checked);
+            }}
+            id={"allow-managing-recipients"}
+          />
+        </div>
       </div>
     </section>
   );
